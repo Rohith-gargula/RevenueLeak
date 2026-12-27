@@ -21,6 +21,22 @@
 
 **Data distinction:** invoices come from the UCI Online Retail dataset. Settlement events, payment/refund exceptions, timing rules and cash gaps are simulated; no real losses, bank receipts, fraud or recoveries are claimed. Invoice amounts are not audited recognized revenue.
 
+## Power BI report previews
+
+The following screenshots were captured from the running native Power BI Desktop report. The underlying invoice data is historical; settlement records and exceptions are controlled simulations. The report can be inspected visually here without installing Power BI.
+
+### Executive overview
+
+Monitor invoice value, simulated posted cash, adverse gaps, pending amounts and the reconciliation control. Month and country filters support a closer look at trends and geographic exposure.
+
+![Power BI Desktop executive overview showing net invoices, simulated cash, 84 simulated exceptions and a zero bridge residual](docs/powerbi-executive-overview.webp)
+
+### Exception investigation
+
+Review simulated exception categories, compare adverse and excess cash separately, and inspect invoice-level cases ranked by simulated adverse gap. Pending cases are excluded from exceptions.
+
+![Power BI Desktop exception investigation showing the exception breakdown and invoice-level review queue](docs/powerbi-exception-investigation.webp)
+
 ## Business finding: timing is not leakage
 
 At the 30 November 2011 close, the historical net invoice value and simulated cash differ by **£138,267.71**. The rule-based reconciliation explains the entire difference:
