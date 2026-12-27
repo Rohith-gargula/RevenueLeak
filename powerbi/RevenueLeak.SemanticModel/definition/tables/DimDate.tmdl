@@ -1,0 +1,67 @@
+table DimDate
+	lineageTag: 2cdad7ec-f81c-44f8-ac44-29bd30c4760f
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c2ddcf7a-2264-4097-9802-5f65b0289261
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 63f5a492-a55b-460c-9724-fa149a7441a3
+			defaultHierarchy: LocalDateTable_0d1722f0-ea9f-4007-910c-b1ccb081abc1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month
+		dataType: string
+		lineageTag: 239c1bf9-b783-4ecb-ac7a-6608c1255a30
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: b835090c-9b48-4971-bdfc-7f4b8a20fb77
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: ef868f84-4db3-45dc-87a0-916b0ee2a2ab
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: aeed4b2f-ada5-40b4-98c6-17940ca0c20d
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\RevenueLeak\data\exports\dim_date.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"month", type text}, {"month_number", Int64.Type}, {"quarter", type text}, {"year", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

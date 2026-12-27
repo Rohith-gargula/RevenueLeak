@@ -1,0 +1,275 @@
+table FactReconciliation
+	lineageTag: 99336fdb-8588-4296-9ba8-c3ba32fc1d04
+
+	measure 'Gross Invoice GBP' = DIVIDE(CALCULATE(SUM(FactReconciliation[expected_pence]),KEEPFILTERS(FactReconciliation[kind]="SALE")),100)
+		formatString: £#,##0.00
+		lineageTag: 67e8782e-61f2-4efe-9542-aeff36f42761
+
+	measure 'Credit Notes GBP' = -DIVIDE(CALCULATE(SUM(FactReconciliation[expected_pence]),KEEPFILTERS(FactReconciliation[kind]="CREDIT")),100)
+		formatString: £#,##0.00
+		lineageTag: c634bf86-ac15-4516-96b4-8df831b363af
+
+	measure 'Net Invoice GBP' = DIVIDE(SUM(FactReconciliation[expected_pence]),100)
+		formatString: £#,##0.00
+		lineageTag: f3556c4f-47c5-4716-a8ca-26d173021d4c
+
+	measure 'Simulated Posted Cash GBP' = DIVIDE(SUM(FactReconciliation[actual_pence]),100)
+		formatString: £#,##0.00
+		lineageTag: c668468c-1897-4dd8-b75a-dd0ac8de8566
+
+	measure 'Simulated Signed Gap GBP' = DIVIDE(SUM(FactReconciliation[variance_pence]),100)
+		formatString: £#,##0.00
+		lineageTag: f2c0f580-200f-4b84-988c-76de03cb8d72
+
+	measure 'Simulated Adverse Gap GBP' = DIVIDE(SUM(FactReconciliation[adverse_pence]),100)
+		formatString: £#,##0.00
+		lineageTag: 77bf0170-5a78-4249-83a9-5ffb9f5a3676
+
+	measure 'Simulated Excess Cash GBP' = DIVIDE(SUM(FactReconciliation[excess_cash_pence]),100)
+		formatString: £#,##0.00
+		lineageTag: 855cda8d-3899-4923-81e3-f8a907bc6190
+
+	measure 'Not Yet Due GBP' = DIVIDE(SUM(FactReconciliation[pending_pence]),100)
+		formatString: £#,##0.00
+		lineageTag: 125391ed-8335-4d39-884d-23cade1555c9
+
+	measure 'Bridge Difference GBP' = DIVIDE(SUM(FactReconciliation[variance_pence])-SUM(FactReconciliation[adverse_pence])+SUM(FactReconciliation[excess_cash_pence])-SUM(FactReconciliation[pending_pence]),100)
+		formatString: £#,##0.00
+		lineageTag: 18c070f4-7a5d-45ce-b32c-1e2db003a56a
+
+	measure 'Invoice Count' = CALCULATE(COUNTROWS(FactReconciliation),KEEPFILTERS(FactReconciliation[kind]<>"ORPHAN"))
+		formatString: #,##0
+		lineageTag: a0f1d9ad-f6b3-48fb-9372-98f0856bdcf7
+
+	measure 'Source Line Count' = SUM(FactReconciliation[line_count])
+		formatString: #,##0
+		lineageTag: eb08ad6c-1dcc-4a43-9558-e73a7003981e
+
+	measure 'Reconciliation Cases' = COUNTROWS(FactReconciliation)
+		formatString: #,##0
+		lineageTag: bc0f511f-ad2d-442c-b48d-0f403a4c6b46
+
+	measure 'Simulated Exceptions' = SUM(FactReconciliation[is_exception])
+		formatString: #,##0
+		lineageTag: 3e497304-b093-4a55-bffb-e5c55216b66c
+
+	measure 'Matched Cases' = CALCULATE(COUNTROWS(FactReconciliation),KEEPFILTERS(FactReconciliation[status]="MATCHED"))
+		formatString: #,##0
+		lineageTag: 3116a9d7-3f1d-44dd-b440-253ef9755790
+
+	measure 'Not Due Cases' = CALCULATE(COUNTROWS(FactReconciliation),KEEPFILTERS(FactReconciliation[status]="NOT_DUE"))
+		formatString: #,##0
+		lineageTag: a176e737-7f95-4ed0-9b89-b1295acb4887
+
+	measure 'Exception Rate' = DIVIDE([Simulated Exceptions],[Reconciliation Cases])
+		formatString: 0.00%
+		lineageTag: 55e07e9a-ea15-402d-9657-095ae935e05c
+
+	measure 'Credit Value Rate' = DIVIDE([Credit Notes GBP],[Gross Invoice GBP])
+		formatString: 0.00%
+		lineageTag: ab93d3af-d27c-4707-b368-5acfc3649291
+
+	column invoice_id
+		dataType: string
+		lineageTag: 3bbac836-240a-4dd9-81c4-fc3876730616
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 516d6bb2-0ccb-4a97-a575-9ab75a483069
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column country
+		dataType: string
+		lineageTag: a36fd79d-5070-407d-b04b-bfd4aa6e9471
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column kind
+		dataType: string
+		lineageTag: 4315aa5e-8289-4622-864a-60d1aeb4386f
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: c8e889a7-02ab-4fe7-a4de-b04eff1c2521
+		summarizeBy: sum
+		sourceColumn: line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_pence
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fd5b211-96a4-4040-8ba2-78718d5a48ab
+		summarizeBy: sum
+		sourceColumn: expected_pence
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_pence
+		dataType: int64
+		formatString: 0
+		lineageTag: c14e399f-c0be-40b6-b293-cce2abb00eab
+		summarizeBy: sum
+		sourceColumn: actual_pence
+
+		annotation SummarizationSetBy = Automatic
+
+	column entry_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 73f668be-c7f5-4f30-ad35-4b84e2021dcb
+		summarizeBy: sum
+		sourceColumn: entry_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_refs
+		dataType: int64
+		formatString: 0
+		lineageTag: 16f78672-5118-42d3-976a-3dc0587aace2
+		summarizeBy: sum
+		sourceColumn: distinct_refs
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_posting
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce871131-b8fe-4df5-8c90-718c676f0231
+		summarizeBy: none
+		sourceColumn: first_posting
+
+		variation Variation
+			isDefault
+			relationship: 50c9735e-00a8-4914-9679-c0085ea486fa
+			defaultHierarchy: LocalDateTable_5cfdc629-c8cb-432a-96d9-18843d356b63.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_posting
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bcff3b2f-3c91-4b9b-9f98-8053af242e67
+		summarizeBy: none
+		sourceColumn: last_posting
+
+		variation Variation
+			isDefault
+			relationship: 1f54f307-0d43-4ee6-afea-83f6b74cf4d7
+			defaultHierarchy: LocalDateTable_231c1104-f193-42fe-9032-809967108e52.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column due_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 733c5d33-0fa5-46aa-be62-80a8d7a7536a
+		summarizeBy: none
+		sourceColumn: due_date
+
+		variation Variation
+			isDefault
+			relationship: c1dfa21c-57c0-4630-bd81-810cfa255156
+			defaultHierarchy: LocalDateTable_08c4e6f4-9ead-41b4-b7b1-544a3a7ee5bf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column variance_pence
+		dataType: int64
+		formatString: 0
+		lineageTag: d15c1d8c-386a-4f31-8b83-45528d12ba7d
+		summarizeBy: sum
+		sourceColumn: variance_pence
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 45d1af0e-49a7-402e-ad4e-3bfeaa3037c1
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_exception
+		dataType: int64
+		formatString: 0
+		lineageTag: b6433fe7-b2cf-4ac1-8661-7ce9595f1c21
+		summarizeBy: sum
+		sourceColumn: is_exception
+
+		annotation SummarizationSetBy = Automatic
+
+	column adverse_pence
+		dataType: int64
+		formatString: 0
+		lineageTag: ce52c076-8f69-4f71-9e00-5486975eb83a
+		summarizeBy: sum
+		sourceColumn: adverse_pence
+
+		annotation SummarizationSetBy = Automatic
+
+	column excess_cash_pence
+		dataType: int64
+		formatString: 0
+		lineageTag: eda343cc-4a9d-4541-bd5f-c9f0926ddc03
+		summarizeBy: sum
+		sourceColumn: excess_cash_pence
+
+		annotation SummarizationSetBy = Automatic
+
+	column pending_pence
+		dataType: int64
+		formatString: 0
+		lineageTag: 925e4eba-dfcc-4fc4-9ff1-754286cd1694
+		summarizeBy: sum
+		sourceColumn: pending_pence
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_is_simulated
+		dataType: int64
+		formatString: 0
+		lineageTag: a39b0427-2ca7-4c57-9586-5ab886980189
+		summarizeBy: sum
+		sourceColumn: settlement_is_simulated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactReconciliation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\RevenueLeak\data\exports\fact_reconciliation.csv"),[Delimiter=",", Columns=19, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"invoice_id", type text}, {"invoice_date", type date}, {"country", type text}, {"kind", type text}, {"line_count", Int64.Type}, {"expected_pence", Int64.Type}, {"actual_pence", Int64.Type}, {"entry_count", Int64.Type}, {"distinct_refs", Int64.Type}, {"first_posting", type date}, {"last_posting", type date}, {"due_date", type date}, {"variance_pence", Int64.Type}, {"status", type text}, {"is_exception", Int64.Type}, {"adverse_pence", Int64.Type}, {"excess_cash_pence", Int64.Type}, {"pending_pence", Int64.Type}, {"settlement_is_simulated", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

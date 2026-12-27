@@ -1,0 +1,39 @@
+// Add measures separately to FactReconciliation (Modeling > New measure).
+// All cash measures are SIMULATED; invoice amounts are observed historical values.
+
+// FORMAT: Currency GBP, two decimals
+Gross Invoice GBP = DIVIDE(CALCULATE(SUM(FactReconciliation[expected_pence]),KEEPFILTERS(FactReconciliation[kind]="SALE")),100)
+
+Credit Notes GBP = -DIVIDE(CALCULATE(SUM(FactReconciliation[expected_pence]),KEEPFILTERS(FactReconciliation[kind]="CREDIT")),100)
+
+Net Invoice GBP = DIVIDE(SUM(FactReconciliation[expected_pence]),100)
+
+Simulated Posted Cash GBP = DIVIDE(SUM(FactReconciliation[actual_pence]),100)
+
+Simulated Signed Gap GBP = DIVIDE(SUM(FactReconciliation[variance_pence]),100)
+
+Simulated Adverse Gap GBP = DIVIDE(SUM(FactReconciliation[adverse_pence]),100)
+
+Simulated Excess Cash GBP = DIVIDE(SUM(FactReconciliation[excess_cash_pence]),100)
+
+Not Yet Due GBP = DIVIDE(SUM(FactReconciliation[pending_pence]),100)
+
+Bridge Difference GBP = DIVIDE(SUM(FactReconciliation[variance_pence])-SUM(FactReconciliation[adverse_pence])+SUM(FactReconciliation[excess_cash_pence])-SUM(FactReconciliation[pending_pence]),100)
+
+// FORMAT: Whole numbers
+Invoice Count = CALCULATE(COUNTROWS(FactReconciliation),KEEPFILTERS(FactReconciliation[kind]<>"ORPHAN"))
+
+Source Line Count = SUM(FactReconciliation[line_count])
+
+Reconciliation Cases = COUNTROWS(FactReconciliation)
+
+Simulated Exceptions = SUM(FactReconciliation[is_exception])
+
+Matched Cases = CALCULATE(COUNTROWS(FactReconciliation),KEEPFILTERS(FactReconciliation[status]="MATCHED"))
+
+Not Due Cases = CALCULATE(COUNTROWS(FactReconciliation),KEEPFILTERS(FactReconciliation[status]="NOT_DUE"))
+
+// FORMAT: Percentage, two decimals
+Exception Rate = DIVIDE([Simulated Exceptions],[Reconciliation Cases])
+
+Credit Value Rate = DIVIDE([Credit Notes GBP],[Gross Invoice GBP])

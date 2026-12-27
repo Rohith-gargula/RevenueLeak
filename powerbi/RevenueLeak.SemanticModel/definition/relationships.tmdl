@@ -1,0 +1,28 @@
+relationship 50c9735e-00a8-4914-9679-c0085ea486fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReconciliation.first_posting
+	toColumn: LocalDateTable_5cfdc629-c8cb-432a-96d9-18843d356b63.Date
+
+relationship 1f54f307-0d43-4ee6-afea-83f6b74cf4d7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReconciliation.last_posting
+	toColumn: LocalDateTable_231c1104-f193-42fe-9032-809967108e52.Date
+
+relationship c1dfa21c-57c0-4630-bd81-810cfa255156
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReconciliation.due_date
+	toColumn: LocalDateTable_08c4e6f4-9ead-41b4-b7b1-544a3a7ee5bf.Date
+
+relationship 63f5a492-a55b-460c-9724-fa149a7441a3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.date
+	toColumn: LocalDateTable_0d1722f0-ea9f-4007-910c-b1ccb081abc1.Date
+
+relationship 1e0ca2c5-fc0c-154d-ccb1-9312b8930d3a
+	fromColumn: FactReconciliation.invoice_date
+	toColumn: DimDate.date
+
+relationship AutoDetected_f437ba18-70d2-4f14-88af-6861bad41c1c
+	fromColumn: FactReconciliation.country
+	toColumn: DimCountry.country
+

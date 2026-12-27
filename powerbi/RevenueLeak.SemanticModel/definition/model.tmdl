@@ -1,0 +1,26 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["FactReconciliation","DimDate","DimCountry"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+ref table FactReconciliation
+ref table DateTableTemplate_d71c63b5-ca6a-44e0-a26f-8e8dd2316e9a
+ref table LocalDateTable_5cfdc629-c8cb-432a-96d9-18843d356b63
+ref table LocalDateTable_231c1104-f193-42fe-9032-809967108e52
+ref table LocalDateTable_08c4e6f4-9ead-41b4-b7b1-544a3a7ee5bf
+ref table DimDate
+ref table LocalDateTable_0d1722f0-ea9f-4007-910c-b1ccb081abc1
+ref table DimCountry
+
+ref cultureInfo en-IN
+

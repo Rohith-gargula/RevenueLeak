@@ -1,0 +1,16 @@
+// Run in DAX query view AFTER adding all named measures.
+EVALUATE
+ROW(
+ "Observed invoices", [Invoice Count],
+ "Included source lines", [Source Line Count],
+ "Gross invoice GBP", [Gross Invoice GBP],
+ "Credit notes GBP", [Credit Notes GBP],
+ "Net invoice GBP", [Net Invoice GBP],
+ "Simulated cash GBP", [Simulated Posted Cash GBP],
+ "Adverse gap GBP", [Simulated Adverse Gap GBP],
+ "Excess cash GBP", [Simulated Excess Cash GBP],
+ "Pending GBP", [Not Yet Due GBP],
+ "Exceptions", [Simulated Exceptions],
+ "Not due count", [Not Due Cases],
+ "Bridge difference GBP", [Bridge Difference GBP]
+)

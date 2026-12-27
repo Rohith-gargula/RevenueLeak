@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/raw/*
+!data/raw/.gitkeep
+data/*.sqlite
+data/*.tmp
+~$*.xlsx
+*.pbix.lock
+# Machine-local Power BI cache and unfinished binary reports
+**/.pbi/
+*.abf
+powerbi/*.pbix
+powerbi/*.pbix.lock

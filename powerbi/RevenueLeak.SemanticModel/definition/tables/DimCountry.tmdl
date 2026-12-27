@@ -1,0 +1,23 @@
+table DimCountry
+	lineageTag: c89ec138-855a-43eb-b136-83e55e6844fb
+
+	column country
+		dataType: string
+		lineageTag: 6028ae58-f457-4b3b-ae09-28ca4ed56671
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Source = Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents("C:\RevenueLeak\data\exports\dim_country.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]),{{"country",type text}})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
