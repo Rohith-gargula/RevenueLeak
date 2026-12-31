@@ -1,5 +1,7 @@
 # RevenueLeak | Invoice-to-Cash Reconciliation & Revenue Assurance
 
+![RevenueLeak project cover](https://raw.githubusercontent.com/Rohith-gargula/Rohith-gargula/main/gallery/RevenueLeak-cover.svg)
+
 [![Python/SQL checks](https://github.com/Rohith-gargula/RevenueLeak/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohith-gargula/RevenueLeak/actions/workflows/ci.yml) · [MIT software license](LICENSE) · [Data attribution](DATA_LICENSE.md)
 
 **A finance analytics case study that separates payment exceptions from ordinary settlement timing differences.** RevenueLeak transforms historical retail invoices into an auditable reconciliation dataset, then uses a controlled, simulated settlement ledger to demonstrate how finance teams can investigate discrepancies without double-counting transactions or treating all outstanding cash as lost revenue.
@@ -29,13 +31,23 @@ The following screenshots were captured from the running native Power BI Desktop
 
 Monitor invoice value, simulated posted cash, adverse gaps, pending amounts and the reconciliation control. Month and country filters support a closer look at trends and geographic exposure.
 
+<details>
+<summary>View Power BI Desktop executive overview</summary>
+
 ![Power BI Desktop executive overview showing net invoices, simulated cash, 84 simulated exceptions and a zero bridge residual](docs/powerbi-executive-overview.webp)
+
+</details>
 
 ### Exception investigation
 
 Review simulated exception categories, compare adverse and excess cash separately, and inspect invoice-level cases ranked by simulated adverse gap. Pending cases are excluded from exceptions.
 
+<details>
+<summary>View Power BI Desktop exception investigation</summary>
+
 ![Power BI Desktop exception investigation showing the exception breakdown and invoice-level review queue](docs/powerbi-exception-investigation.webp)
+
+</details>
 
 ## Business finding: timing is not leakage
 
@@ -68,7 +80,12 @@ This supports a practical finance workflow: defer not-yet-due items, investigate
 
 Clone the repository and open `powerbi/RevenueLeak.pbip` in Power BI Desktop (Windows). The two pages are **Executive Overview** and **Exception Investigation**. This is a native Power BI Project in PBIR/TMDL source format, not a standalone PBIX file or HTML dashboard. The local Power BI cache is deliberately excluded. Rebind the three CSV sources to your clone and refresh before viewing data. GitHub supports source review but does not host an interactive Power BI service report. For immediate exploration without Power BI, open the Excel workbook.
 
+<details>
+<summary>View Excel workbook preview — release snapshot</summary>
+
 ![Excel workbook preview — release snapshot](docs/excel-preview.png)
+
+</details>
 
 ## How the pipeline works
 
